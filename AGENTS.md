@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App rules
+- Keep the dashboard presentation in a dedicated component and global semantic CSS tokens to preserve the reference layout.
+- Treat the external checkout as navigation only; never grant device access from a return URL or browser state because payment requires provider verification.
+- Keep sample device data explicitly labeled and never represent it as a connected phone.
+- Account reads and writes use authenticated server functions with owner-scoped RLS; devices require a current verified subscription at both the server and database boundaries.
+- The Eventry webhook must fail closed until the provider signature scheme and event format are documented; never infer payment from browser navigation.
